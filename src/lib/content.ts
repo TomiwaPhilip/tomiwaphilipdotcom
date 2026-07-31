@@ -23,7 +23,7 @@ export const missions: Mission[] = [
   {
     slug: "shakes-labs",
     company: "Shakes Labs",
-    role: "Founder · CEO · CTO",
+    role: "CTO",
     period: "2026 — Present",
     status: "active",
     axis: "both",
@@ -46,7 +46,7 @@ export const missions: Mission[] = [
   {
     slug: "vouchify",
     company: "Vouchify",
-    role: "Chief Technical Officer",
+    role: "Fullstack Software Engineer",
     period: "2024 — 2026",
     status: "shipped",
     axis: "both",
@@ -68,7 +68,7 @@ export const missions: Mission[] = [
   {
     slug: "zet-money",
     company: "Zet.money",
-    role: "Product Strategist / CTO",
+    role: "Fullstack Software Engineer",
     period: "2025 — 2026",
     status: "shipped",
     axis: "web3",
@@ -144,21 +144,21 @@ export interface Experience {
 export const experience: Experience[] = [
   {
     company: "Shakes Labs",
-    role: "Founder · CEO · CTO",
+    role: "CTO",
     period: "2026 — Present",
     blurb: "Founded a long-term technology partnership studio — mobile, web, AI, Web3. 20+ products delivered for ventures that compound.",
     axis: "both",
   },
   {
     company: "Vouchify",
-    role: "Chief Technical Officer",
+    role: "Fullstack Software Engineer",
     period: "2024 — 2026",
     blurb: "Architected the settlement engine + Trust-as-a-Service protocol on stablecoin rails. 100k+ tx/day, 99.99% uptime.",
     axis: "both",
   },
   {
     company: "Zet.money",
-    role: "Product Strategist / CTO",
+    role: "Fullstack Software Engineer",
     period: "2025 — 2026",
     blurb: "Crypto-native payment gateway with sub-6s finality for the Nigerian retail market.",
     axis: "web3",
@@ -629,7 +629,7 @@ export const now: NowItem[] = [
   {
     kind: "building",
     label: "Shakes Labs",
-    detail: "Founder · CEO · CTO. Long-term technology partnership studio — mobile, web, AI, Web3. 20+ delivered, more in flight.",
+    detail: "CTO. Long-term technology partnership studio — mobile, web, AI, Web3. 20+ delivered, more in flight.",
     href: "https://www.shakeslabs.com",
   },
   {

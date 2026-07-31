@@ -1,10 +1,10 @@
 export const site = {
   name: "Tomiwa Philip",
   fullName: "Tomiwa Philip",
-  role: "Founder · CEO · CTO at Shakes Labs · AI/ML Engineer · Full-Stack Web3 Developer",
+  role: "CTO at Shakes Labs · AI/ML Engineer · Full-Stack Web3 Developer",
   tagline: "I build engines that move trust and value.",
   description:
-    "Tomiwa Philip is the founder, CEO, and CTO of Shakes Labs — a long-term technology partnership studio shipping AI, Web3, mobile, and web. 9+ years building production systems across Vouchify, Zet.money, Mileston, Veridaq, and Ivy.",
+    "Tomiwa Philip is the CTO of Shakes Labs — a long-term technology partnership studio shipping AI, Web3, mobile, and web. 9+ years building production systems across Vouchify, Zet.money, Mileston, Veridaq, and Ivy.",
   url: "https://www.tomiwaphilip.com",
   ogImage: "/og.png",
   locale: "en_US",
@@ -18,12 +18,11 @@ export const site = {
   keywords: [
     "Tomiwa Philip",
     "Shakes Labs",
-    "Shakes Labs Founder",
-    "Shakes Labs CEO",
     "Shakes Labs CTO",
     "AI Engineer",
     "Machine Learning Engineer",
     "Full Stack Developer",
+    "Fullstack Software Engineer",
     "Web3 Developer",
     "Blockchain Engineer",
     "Solidity Developer",
@@ -35,9 +34,7 @@ export const site = {
     "Veridaq",
     "Nigeria",
     "Abuja",
-    "Founder",
     "CTO",
-    "CEO",
     "Entrepreneur",
   ],
 } as const;
