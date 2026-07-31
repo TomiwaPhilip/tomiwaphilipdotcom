@@ -90,7 +90,7 @@ export const missions: Mission[] = [
   {
     slug: "mileston",
     company: "Mileston",
-    role: "Senior Software Developer",
+    role: "Fullstack Software Engineer",
     period: "2024 — 2025",
     status: "shipped",
     axis: "web3",
@@ -112,7 +112,7 @@ export const missions: Mission[] = [
   {
     slug: "veridaq",
     company: "Veridaq",
-    role: "Senior Software Developer · Tech Lead",
+    role: "Fullstack Software Engineer · Tech Lead",
     period: "2023 — 2024",
     status: "shipped",
     axis: "ai",
@@ -165,14 +165,14 @@ export const experience: Experience[] = [
   },
   {
     company: "Mileston",
-    role: "Senior Software Developer",
+    role: "Fullstack Software Engineer",
     period: "2024 — 2025",
     blurb: "Enterprise wallet infrastructure across Base, Avalanche, Ethereum, Solana.",
     axis: "web3",
   },
   {
     company: "Veridaq",
-    role: "Senior Software Developer · Tech Lead",
+    role: "Fullstack Software Engineer · Tech Lead",
     period: "2023 — 2024",
     blurb: "Led tech strategy, scaled an engineering team, shipped AI-powered products.",
     axis: "ai",
