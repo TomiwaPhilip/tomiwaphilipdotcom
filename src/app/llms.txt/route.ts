@@ -23,6 +23,7 @@ export function GET() {
     `- Location: ${site.location}`,
     `- Contact: ${site.email}`,
     `- GitHub: ${site.socials.github}`,
+    `- Medium: ${site.socials.medium}`,
     `- X: ${site.socials.x}`,
     `- Studio: ${site.socials.shakeslabs}`,
     "",

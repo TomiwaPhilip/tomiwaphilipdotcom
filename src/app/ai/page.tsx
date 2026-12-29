@@ -455,6 +455,7 @@ export default async function AIPage() {
           )}
 
           {/* Published AI Field Reports */}
+          {aiEssays.length > 0 && (
           <section aria-labelledby="ai-essays-heading" className="mb-20">
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -496,6 +497,7 @@ export default async function AIPage() {
               ))}
             </div>
           </section>
+          )}
 
           {/* GEO / AEO FAQ Section */}
           <section aria-labelledby="ai-faq-heading" className="mb-16">

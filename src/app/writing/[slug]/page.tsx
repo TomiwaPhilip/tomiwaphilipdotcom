@@ -13,6 +13,7 @@ import { Nav } from "@/components/ui/Nav";
 import { Footer } from "@/components/sections/Footer";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ShareWritingBar } from "@/components/writing/ShareWritingBar";
+import { WritingEngagement } from "@/components/writing/WritingEngagement";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -269,6 +270,8 @@ export default async function WritingPage({ params }: PageProps) {
               <p className="eyebrow">Share this piece</p>
               <ShareWritingBar title={w.title} blurb={w.blurb} slug={w.slug} />
             </div>
+
+            <WritingEngagement slug={w.slug} kind={w.kind} />
 
             {w.keywords && w.keywords.length > 0 && (
               <div className="mt-14 pt-8 border-t border-[var(--line)]">

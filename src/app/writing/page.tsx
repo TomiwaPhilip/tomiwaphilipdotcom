@@ -74,7 +74,15 @@ export default async function WritingIndexPage() {
                 between builds.
               </p>
             </div>
-            <div className="lg:col-span-4 flex lg:justify-end">
+            <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-2.5">
+              <a
+                href={site.socials.medium}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--line-strong)] bg-[var(--bg-2)] font-mono-tight text-xs uppercase tracking-[0.14em] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                Medium ↗
+              </a>
               <a
                 href="/feed.xml"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--line-strong)] font-mono-tight text-xs uppercase tracking-[0.14em] text-[var(--fg-dim)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"

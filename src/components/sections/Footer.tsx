@@ -127,6 +127,17 @@ export function Footer() {
               </li>
               <li>
                 <a
+                  href={site.socials.medium}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="link"
+                  className="text-[var(--fg-dim)] hover:text-[var(--accent)] transition-colors"
+                >
+                  Medium ↗
+                </a>
+              </li>
+              <li>
+                <a
                   href={site.socials.shakeslabs}
                   target="_blank"
                   rel="noopener noreferrer"

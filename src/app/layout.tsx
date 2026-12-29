@@ -142,7 +142,7 @@ const personJsonLd = {
     "Technical Writing",
     "Fiction & Poetry",
   ],
-  sameAs: [site.socials.x, site.socials.github, site.socials.shakeslabs],
+  sameAs: [site.socials.x, site.socials.github, site.socials.medium, site.socials.shakeslabs],
   worksFor: {
     "@type": "Organization",
     name: "Shakes Labs",
@@ -187,6 +187,7 @@ export default function RootLayout({
         <link rel="author" href={site.url} />
         <link rel="me" href={site.socials.github} />
         <link rel="me" href={site.socials.x} />
+        <link rel="me" href={site.socials.medium} />
         <link rel="me" href={site.socials.shakeslabs} />
       </head>
       <body className="min-h-full flex flex-col text-[var(--fg)]">

@@ -718,7 +718,7 @@ export const aiProofPillars: AIProofPillar[] = [
     metric: "122x ROI",
     metricLabel: "$22k/day fraud caught on $180/day LLM spend",
     systems: ["Vouchify", "Ivy", "Veridaq", "Eval Harnesses"],
-    href: "/writing/llm-anomaly-detection",
+    href: "/work/vouchify",
   },
 ];
 
@@ -767,7 +767,7 @@ export const aiBenchmarks: BenchmarkRow[] = [
     approach: "Haiku Router (5% gate) → Specialist Agents → Adjudicator",
     result: "45% fraud loss drop · ~$22k/day caught on $180/day spend",
     latency: "Real-time routed",
-    href: "/writing/llm-anomaly-detection",
+    href: "/work/vouchify",
   },
   {
     system: "Bard Transformer",

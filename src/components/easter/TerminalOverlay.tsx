@@ -188,7 +188,7 @@ export function TerminalOverlay() {
       case "contact":
         push({
           kind: "out",
-          text: `email   · ${site.email}\nx       · ${site.socials.x}\ngithub  · ${site.socials.github}\nstudio  · ${site.socials.shakeslabs}`,
+          text: `email   · ${site.email}\nx       · ${site.socials.x}\ngithub  · ${site.socials.github}\nmedium  · ${site.socials.medium}\nstudio  · ${site.socials.shakeslabs}`,
         });
         break;
       case "cv":

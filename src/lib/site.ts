@@ -47,6 +47,7 @@ export const site = {
   socials: {
     x: "https://x.com/TomiwaIsGod",
     github: "https://github.com/TomiwaPhilip",
+    medium: "https://medium.com/@tomiwaphilip1100",
     shakeslabs: "https://www.shakeslabs.com",
   },
   keywords: [

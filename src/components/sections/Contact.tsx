@@ -71,6 +71,9 @@ export function Contact() {
           <MagneticButton href={site.socials.github} variant="ghost">
             github ↗
           </MagneticButton>
+          <MagneticButton href={site.socials.medium} variant="ghost">
+            medium ↗
+          </MagneticButton>
           <MagneticButton href={site.socials.shakeslabs} variant="ghost">
             shakeslabs ↗
           </MagneticButton>
