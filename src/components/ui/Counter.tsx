@@ -8,6 +8,7 @@ interface Props {
   duration?: number;
   prefix?: string;
   suffix?: string;
+  decimals?: number;
   formatter?: (n: number) => string;
   className?: string;
 }
@@ -20,16 +21,17 @@ export function Counter({
   duration = 1600,
   prefix = "",
   suffix = "",
+  decimals,
   formatter,
   className,
 }: Props) {
   const reducedMotion = useScene((s) => s.reducedMotion);
   const ref = useRef<HTMLSpanElement>(null);
-  const [value, setValue] = useState(reducedMotion ? to : 0);
+  const [value, setValue] = useState(0);
   const started = useRef(false);
 
   useEffect(() => {
-    if (reducedMotion) return setValue(to);
+    if (reducedMotion) return;
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
@@ -51,9 +53,12 @@ export function Counter({
     return () => io.disconnect();
   }, [to, duration, reducedMotion]);
 
+  const current = reducedMotion ? to : value;
   const formatted = formatter
-    ? formatter(value)
-    : Math.round(value).toLocaleString();
+    ? formatter(current)
+    : decimals && decimals > 0
+      ? current.toFixed(decimals)
+      : Math.round(current).toLocaleString();
 
   return (
     <span ref={ref} className={className}>

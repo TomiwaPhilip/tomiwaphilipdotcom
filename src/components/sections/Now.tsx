@@ -5,7 +5,7 @@ import { now } from "@/lib/content";
 
 const kindColor = {
   building: "var(--accent)",
-  shipping: "var(--accent-2)",
+  shipping: "var(--accent-2-text)",
   thinking: "var(--fg)",
   reading: "var(--fg-dim)",
 } as const;
@@ -28,7 +28,7 @@ export function Now() {
           className="mb-12 grid md:grid-cols-12 gap-6 items-end"
         >
           <div className="md:col-span-7">
-            <p className="eyebrow mb-4">[06] · now</p>
+            <p className="eyebrow mb-4">[07] · now</p>
             <h2 className="h-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.96]">
               What I&apos;m{" "}
               <span className="font-serif-italic text-[var(--accent)]">

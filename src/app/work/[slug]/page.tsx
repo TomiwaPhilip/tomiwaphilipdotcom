@@ -45,18 +45,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 const axisColor = {
   ai: "var(--accent)",
-  web3: "var(--accent-2)",
+  web3: "var(--accent-2-text)",
   both: "var(--accent)",
 } as const;
 
 const axisLabel = { ai: "AI", web3: "WEB3", both: "AI · WEB3" } as const;
 
-function parseMetric(value: string): { num: number; suffix: string } {
-  const match = value.match(/^([0-9,.<>]+)([A-Za-z%+]*)$/);
-  if (!match) return { num: NaN, suffix: value };
-  const numStr = match[1].replace(/[<>,]/g, "");
+function parseMetric(value: string): { prefix: string; num: number; suffix: string } {
+  const match = value.match(/^([+<>~]?)([0-9,.]+)([A-Za-z%+]*)$/);
+  if (!match) return { prefix: "", num: NaN, suffix: value };
+  const prefix = match[1];
+  const numStr = match[2].replace(/,/g, "");
   const num = parseFloat(numStr);
-  return { num: isNaN(num) ? NaN : num, suffix: match[2] };
+  return { prefix, num: isNaN(num) ? NaN : num, suffix: match[3] };
 }
 
 export default async function WorkPage({ params }: PageProps) {
@@ -87,11 +88,11 @@ export default async function WorkPage({ params }: PageProps) {
         <article className="relative px-[var(--gutter)] pt-32 md:pt-44 pb-24">
           <div className="max-w-[var(--max)] mx-auto">
             <Link
-              href="/#work"
-              className="inline-flex items-center gap-2 font-mono-tight text-[11px] uppercase tracking-[0.18em] text-[var(--muted)] hover:text-[var(--fg)] transition-colors mb-12"
+              href="/work"
+              className="inline-flex items-center gap-2 font-mono-tight text-xs uppercase tracking-[0.18em] text-[var(--muted)] hover:text-[var(--fg)] transition-colors mb-12"
               data-cursor="link"
             >
-              <span aria-hidden>←</span> all work
+              <span aria-hidden>←</span> full work catalogue
             </Link>
 
             <div className="grid md:grid-cols-12 gap-8 mb-16">
@@ -144,24 +145,64 @@ export default async function WorkPage({ params }: PageProps) {
                       {m.stack.join(" · ")}
                     </p>
                   </div>
+                  {(m.repoUrl || m.link) && (
+                    <div className="pt-2 flex flex-wrap gap-3">
+                      {m.repoUrl && (
+                        <a
+                          href={m.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="link"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--line-strong)] text-xs uppercase tracking-[0.14em] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                        >
+                          Source on GitHub ↗
+                        </a>
+                      )}
+                      {m.link && (
+                        <a
+                          href={m.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="link"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--line-strong)] text-xs uppercase tracking-[0.14em] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                        >
+                          Visit site ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </aside>
             </div>
 
             <section className="grid grid-cols-2 md:grid-cols-3 gap-px bg-[var(--line)] border border-[var(--line)] rounded-[var(--radius-lg)] overflow-hidden mb-20">
               {m.metrics.map((metric) => {
-                const { num, suffix } = parseMetric(metric.value);
+                const { prefix, num, suffix } = parseMetric(metric.value);
+                const hasDecimals = metric.value.includes(".");
+                const decimals = hasDecimals
+                  ? metric.value.split(".")[1]?.replace(/[^0-9]/g, "").length ?? 1
+                  : 0;
                 return (
                   <div key={metric.label} className="bg-[var(--bg)] p-6 md:p-10">
-                    <p className="h-display text-[clamp(2.4rem,5vw,4rem)] leading-none">
+                    <p className="h-display text-[clamp(2.2rem,5vw,3.8rem)] leading-none">
                       {!isNaN(num) ? (
-                        <Counter to={num} duration={1800} />
+                        <>
+                          {prefix}
+                          <Counter
+                            to={num}
+                            duration={1600}
+                            decimals={hasDecimals ? decimals : 0}
+                          />
+                        </>
                       ) : (
                         metric.value
                       )}
-                      <span className="text-[var(--accent)]">{suffix}{metric.suffix ?? ""}</span>
+                      <span className="text-[var(--accent)]">
+                        {!isNaN(num) ? suffix : ""}
+                        {metric.suffix ?? ""}
+                      </span>
                     </p>
-                    <p className="mt-3 font-mono-tight text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
+                    <p className="mt-3 font-mono-tight text-xs uppercase tracking-[0.16em] text-[var(--muted)]">
                       {metric.label}
                     </p>
                   </div>
@@ -188,6 +229,25 @@ export default async function WorkPage({ params }: PageProps) {
                 <p className="text-[var(--fg)] leading-relaxed">{m.impact}</p>
               </div>
             </section>
+
+            {m.architecture && m.architecture.length > 0 && (
+              <section className="mb-20 rounded-[var(--radius-lg)] border border-[var(--line)] bg-[rgba(18,18,20,0.9)] p-6 md:p-10">
+                <p className="eyebrow text-[var(--accent)] mb-5">system architecture</p>
+                <ol className="space-y-4">
+                  {m.architecture.map((item, i) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-4 text-[var(--fg-dim)] text-base leading-relaxed"
+                    >
+                      <span className="font-mono-tight text-xs text-[var(--accent)] mt-1 shrink-0">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="prose-copy">{item}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
 
             <section className="mb-20">
               <p className="eyebrow mb-6">stack</p>

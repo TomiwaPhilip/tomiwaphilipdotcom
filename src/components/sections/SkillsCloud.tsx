@@ -9,7 +9,7 @@ const axisColor = (axis: "ai" | "web3" | "platform") =>
   axis === "ai"
     ? "var(--accent)"
     : axis === "web3"
-      ? "var(--accent-2)"
+      ? "var(--accent-2-text)"
       : "var(--fg)";
 
 export function SkillsCloud() {

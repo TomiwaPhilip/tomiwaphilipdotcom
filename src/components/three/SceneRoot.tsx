@@ -43,7 +43,7 @@ export function SceneRoot() {
   return (
     <div
       aria-hidden
-      className="fixed inset-0 -z-10 pointer-events-none"
+      className="fixed inset-0 -z-10 pointer-events-none opacity-40 md:opacity-75"
       data-scene-root
     >
       <Canvas

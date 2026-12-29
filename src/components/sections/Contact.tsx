@@ -18,7 +18,7 @@ export function Contact() {
           transition={{ duration: 0.7 }}
           className="eyebrow mb-10"
         >
-          [07] · contact
+          [08] · contact
         </motion.p>
 
         <motion.h2

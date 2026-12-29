@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { site } from "@/lib/site";
+import { site, getYearsOfExperience } from "@/lib/site";
 
 export const runtime = "edge";
 export const alt = `${site.name} — ${site.tagline}`;
@@ -52,7 +52,7 @@ export default async function OpengraphImage() {
                 boxShadow: "0 0 24px #d4ff3a",
               }}
             />
-            settlement engine
+            blockchain infrastructure
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export default async function OpengraphImage() {
           <span style={{ color: "#5b2bff" }}>·</span>
           <span>1,000+ businesses</span>
           <span style={{ color: "#5b2bff" }}>·</span>
-          <span>9 years</span>
+          <span>{getYearsOfExperience()}+ years</span>
           <span style={{ color: "#5b2bff" }}>·</span>
           <span>AI + Web3</span>
         </div>

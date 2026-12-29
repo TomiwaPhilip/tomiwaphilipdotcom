@@ -7,20 +7,23 @@
 :root {
   --bg: #0a0a0b;
   --bg-2: #121214;
+  --bg-elev: #18181d;
   --surface: #15151a;
   --fg: #f4f4f2;
   --fg-dim: #c8c8c2;
-  --muted: #7a7a74;
-  --line: rgba(244, 244, 242, 0.08);
-  --line-strong: rgba(244, 244, 242, 0.16);
+  --muted: #8c8c86;
+  --line: rgba(244, 244, 242, 0.09);
+  --line-strong: rgba(244, 244, 242, 0.18);
 
-  --accent: #d4ff3a;       /* acidic chartreuse — AI / organic axis */
-  --accent-2: #5b2bff;     /* deep violet — Web3 / crystalline axis */
-  --accent-ink: #0a0a0b;   /* foreground when on accent bg */
+  --accent: #d4ff3a;         /* acidic chartreuse — AI / organic axis */
+  --accent-2: #5b2bff;       /* deep violet — Web3 / crystalline axis */
+  --accent-2-text: #a58bff;  /* accessible violet for text/badges (>= 6.6:1) */
+  --accent-warm: #f2c97d;    /* warm literary amber for fiction & poetry */
+  --accent-ink: #0a0a0b;     /* foreground when on accent bg */
 
   --radius: 14px;
   --radius-lg: 24px;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
@@ -33,6 +36,7 @@
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-2: var(--bg-2);
+  --color-bg-elev: var(--bg-elev);
   --color-surface: var(--surface);
   --color-fg: var(--fg);
   --color-fg-dim: var(--fg-dim);
@@ -41,6 +45,8 @@
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
+  --color-accent-2-text: var(--accent-2-text);
+  --color-accent-warm: var(--accent-warm);
   --color-accent-ink: var(--accent-ink);
 
   --font-sans: var(--font-sans);
@@ -57,6 +63,7 @@
 html {
   background: var(--bg);
   color: var(--fg);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -71,11 +78,6 @@ body {
 }
 
 ::selection { background: var(--accent); color: var(--accent-ink); }
-
-/* Hide native cursor where a custom one is mounted */
-@media (hover: hover) and (pointer: fine) {
-  html.has-cursor, html.has-cursor * { cursor: none !important; }
-}
 
 /* ────────────────────────────────────────────────────────────────────────────
    Lenis smooth scroll
@@ -96,14 +98,19 @@ html.lenis, html.lenis body { height: auto; }
   font-family: var(--font-display), serif;
   font-weight: 500;
   letter-spacing: -0.04em;
-  line-height: 0.88;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.prose-copy {
+  text-wrap: pretty;
 }
 
 .eyebrow {
   font-family: var(--font-mono), monospace;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -185,3 +192,130 @@ html.lenis, html.lenis body { height: auto; }
   z-index: 100;
 }
 .skip-link:focus { left: 1rem; top: 1rem; }
+
+/* ────────────────────────────────────────────────────────────────────────────
+   Modern Web Guidance: Native <dialog> scroll containment + backdrop
+   ──────────────────────────────────────────────────────────────────────────── */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(6, 6, 8, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   Modern Web Guidance: Single-row scrollable tabs + accessible indicator
+   ──────────────────────────────────────────────────────────────────────────── */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.tab-scroller {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2.5rem;
+  --fade-size: 2.5rem;
+  --fade-dir: right;
+  --fade-start-pos: 0;
+  --fade-end-pos: 100%;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+  animation: tab-reveal-fade-start linear both, tab-hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+}
+.tab-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes tab-reveal-fade-start {
+  to { --fade-start: var(--fade-size); }
+}
+@keyframes tab-hide-fade-end {
+  from { --fade-end: var(--fade-size); }
+}
+
+.tab-btn {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--accent);
+}
+
+/* Current page indicator in site navigation (WCAG 1.4.1 shape + color) */
+.nav-link {
+  position: relative;
+}
+.nav-link[aria-current="page"] {
+  color: var(--fg);
+}
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -6px;
+  border-block-end: 2px solid var(--accent);
+}
+
+/* ────────────────────────────────────────────────────────────────────────────
+   Clean 1-Page Print / PDF Export Styles for /resume
+   ──────────────────────────────────────────────────────────────────────────── */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111113 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-hide,
+  [data-scene-root] {
+    display: none !important;
+  }
+
+  .resume-main {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .resume-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0.42in 0.48in !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: #ffffff !important;
+  }
+}

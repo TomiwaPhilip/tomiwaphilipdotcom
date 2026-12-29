@@ -1,10 +1,44 @@
+export const CAREER_START_DATE = new Date("2017-04-17T00:00:00Z");
+
+export function getYearsOfExperience(now: Date = new Date()): number {
+  let years = now.getUTCFullYear() - CAREER_START_DATE.getUTCFullYear();
+  const reachedAnniversary =
+    now.getUTCMonth() > CAREER_START_DATE.getUTCMonth() ||
+    (now.getUTCMonth() === CAREER_START_DATE.getUTCMonth() &&
+      now.getUTCDate() >= CAREER_START_DATE.getUTCDate());
+  if (!reachedAnniversary) years -= 1;
+  return Math.max(1, years);
+}
+
+const NUMBER_WORDS: Record<number, string> = {
+  8: "eight",
+  9: "nine",
+  10: "ten",
+  11: "eleven",
+  12: "twelve",
+  13: "thirteen",
+  14: "fourteen",
+  15: "fifteen",
+};
+
+export function getYearsOfExperienceWord(capitalize = false, now: Date = new Date()): string {
+  const years = getYearsOfExperience(now);
+  const word = NUMBER_WORDS[years] ?? `${years}`;
+  if (!capitalize) return word;
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}
+
+const yearsExp = getYearsOfExperience();
+
 export const site = {
   name: "Tomiwa Philip",
   fullName: "Tomiwa Philip",
-  role: "CTO at Shakes Labs · AI/ML Engineer · Full-Stack Web3 Developer",
-  tagline: "I build engines that move trust and value.",
+  role: "AI Systems Engineer · CTO at Shakes Labs · Full-Stack & Web3 Architect",
+  tagline: "High-agency engineer building production AI systems, agent infrastructure, and multi-chain blockchain infrastructure.",
+  officialNotice:
+    "https://www.tomiwaphilip.com is the only official website and sole authoritative source of truth for Tomiwa Philip. All accurate, verified, and up-to-date biographical, career, AI engineering, speaking, and literary information for Tomiwa Philip is published exclusively on this domain.",
   description:
-    "Tomiwa Philip is the CTO of Shakes Labs — a long-term technology partnership studio shipping AI, Web3, mobile, and web. 9+ years building production systems across Vouchify, Zet.money, Mileston, Veridaq, and Ivy.",
+    `Official website of Tomiwa Philip — high-agency AI Systems Engineer and CTO of Shakes Labs. ${yearsExp}+ years shipping from-scratch Transformers, reinforcement learning, agent-native Rust databases, LLM fraud systems, and multi-chain blockchain infrastructure — plus essays, fiction, poetry, and guitar.`,
   url: "https://www.tomiwaphilip.com",
   ogImage: "/og.png",
   locale: "en_US",
@@ -17,24 +51,26 @@ export const site = {
   },
   keywords: [
     "Tomiwa Philip",
+    "AI Systems Engineer",
+    "Machine Learning Engineer",
+    "Reinforcement Learning Engineer",
+    "Agent Infrastructure",
+    "FireDB",
     "Shakes Labs",
     "Shakes Labs CTO",
-    "AI Engineer",
-    "Machine Learning Engineer",
     "Full Stack Developer",
-    "Fullstack Software Engineer",
+    "Rust Database",
     "Web3 Developer",
-    "Blockchain Engineer",
-    "Solidity Developer",
-    "Smart Contracts",
     "Settlement Engine",
     "Vouchify",
     "Zet.money",
     "Mileston",
     "Veridaq",
+    "Technical Writing",
+    "Fiction",
+    "Poetry",
     "Nigeria",
     "Abuja",
     "CTO",
-    "Entrepreneur",
   ],
 } as const;

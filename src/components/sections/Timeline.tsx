@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { experience, type Experience } from "@/lib/content";
+import { getYearsOfExperienceWord } from "@/lib/site";
 
 const axisColor = (axis: Experience["axis"]) =>
   axis === "ai"
@@ -13,6 +14,7 @@ const axisColor = (axis: Experience["axis"]) =>
         : "var(--muted)";
 
 export function Timeline() {
+  const yearsWord = getYearsOfExperienceWord(true);
   return (
     <section
       id="timeline"
@@ -29,7 +31,7 @@ export function Timeline() {
           <div className="md:col-span-7">
             <p className="eyebrow mb-4">[03] · timeline</p>
             <h2 className="h-display text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.96]">
-              Nine years,{" "}
+              {yearsWord} years,{" "}
               <span className="font-serif-italic text-[var(--accent)]">
                 one through-line
               </span>

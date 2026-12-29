@@ -88,13 +88,39 @@ src/
 
 ---
 
-## SEO
+## Managing Content (Catalogue, Writing & Google Photos)
 
-- `metadata` set per route with canonical URL, OG, Twitter card.
-- `<Person>` + `<WebSite>` JSON-LD in the root layout.
-- `<Article>` JSON-LD on each case study.
-- `robots.txt`, `sitemap.xml`, and a generated `opengraph-image` are first-class routes.
-- All dynamic routes are statically prerendered (`generateStaticParams`) — 15 routes total.
+### 1. Career Work Catalogue (`/work`)
+- Add or update career projects in `src/lib/catalogue.ts` (`careerCatalogue`).
+- Add deep case studies in `src/lib/content.ts` (`missions`) to generate `/work/[slug]` pages automatically.
+
+### 2. Blog Posts, Fiction & Poetry (`/writing`)
+Drop any `.md` file into `content/writing/essays/`, `content/writing/fiction/`, or `content/writing/poetry/` (see `content/writing/README.md` for frontmatter). Poetry automatically preserves exact stanza and line breaks. Every piece is added to `/writing`, `/sitemap.xml`, `/feed.xml`, and `/llms.txt`.
+
+### 3. Google Photos Integration (`/gallery`)
+Publish your public Google Photos speaking & personal albums in either of two ways:
+
+1. **Live Auto-Sync (Recommended):** Add your public Google Photos share URLs to `.env.local` or Vercel Environment Variables:
+   ```bash
+   GOOGLE_PHOTOS_SPEAKING_ALBUM_URL="https://photos.app.goo.gl/YOUR_SPEAKING_ALBUM"
+   GOOGLE_PHOTOS_PERSONAL_ALBUM_URL="https://photos.app.goo.gl/YOUR_PERSONAL_ALBUM"
+   ```
+   Next.js fetches and caches (`revalidate: 3600`) high-resolution `lh3.googleusercontent.com` frames automatically.
+
+2. **Curated CLI Import (for custom titles, event names & captions):**
+   ```bash
+   npm run import:photos -- "https://photos.app.goo.gl/YOUR_ALBUM" --category=speaking --event="Tech Conf Abuja" --location="Abuja, Nigeria"
+   ```
+   Imported entries are saved to `src/lib/gallery-data.json`, where you can edit captions or add local images from `public/gallery/`.
+
+---
+
+## SEO & AI GEO
+
+- Canonical metadata, OpenGraph, and Twitter cards on every route (`/`, `/work`, `/work/[slug]`, `/ai`, `/writing`, `/writing/[slug]`, `/gallery`, `/lab`).
+- `/llms.txt` and `/llms-full.txt` machine-readable career & AI engineering dossiers for AI search engines (ChatGPT, Perplexity, Claude, Gemini).
+- `robots.txt` explicitly allows `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, and `Google-Extended`.
+- RSS feed at `/feed.xml` + rich Schema.org JSON-LD (`Person`, `WebSite`, `ProfilePage`, `FAQPage`, `CollectionPage`, `Blog`, `BlogPosting`, `ShortStory`, `ImageGallery`, `Article`, `BreadcrumbList`).
 
 ### Post-launch checklist
 

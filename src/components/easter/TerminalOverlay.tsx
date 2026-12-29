@@ -4,16 +4,19 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useScene } from "@/lib/store";
-import { site } from "@/lib/site";
+import { site, getYearsOfExperience } from "@/lib/site";
 
 type Line = { kind: "in" | "out" | "ok" | "err"; text: string };
 
 const HELP = `Available commands:
   about        — quick bio
-  work         — list case studies
-  open <slug>  — open a case study (e.g. open vouchify)
+  work         — list flagship case studies
+  catalogue    — open the complete career archive (/work)
+  ai           — open AI engineering & benchmarks (/ai)
+  writing      — open essays, fiction & poetry (/writing)
+  gallery      — open speaking & photo archive (/gallery)
+  open <slug>  — open a case study (e.g. open firedb, open vouchify)
   contact      — show email + socials
-  cv           — open the printable resume
   sound on|off — toggle ambient audio
   theme        — print active palette
   lab          — open the lab
@@ -22,16 +25,30 @@ const HELP = `Available commands:
   help         — this message`;
 
 const WORK = [
-  "shakes-labs  · CTO — partnership studio",
-  "vouchify     · Trust-as-a-Service settlement engine",
-  "zet-money    · Crypto-native payment gateway",
-  "mileston     · Enterprise wallet infra",
-  "veridaq      · AI-powered product engineering",
+  "shakes-labs           · CTO — AI/Web3 partnership studio (20+ shipped)",
+  "vouchify              · 8-repo multi-chain voucher, membership & TaaS engine",
+  "counselai             · Enterprise AI planning & collaborative execution workspace",
+  "firedb                · Agent-native Rust database (WAL + HNSW + Knowledge Graph)",
+  "rl-last-mile          · Hybrid Value RL + Hungarian OR dispatch (+34% profit)",
+  "rl-recsys             · Contextual bandits, Session PPO & Offline CQL RecSys",
+  "bard                  · From-scratch Poetry/Drama Transformer + LoRA + GRPO RL",
+  "auramax-brain         · Proactive LangGraph multi-agent Second Brain",
+  "veritalent            · Verified work log & evidence-gated AI talent reports",
+  "nigeria-health-watch  · SoJo AI, Nigeria Health Intelligence & FHC platforms",
+  "zet-money             · Chainless wallet & crypto-fiat payment gateway",
+  "mileston              · 15+ microservice multi-chain wallet & payments suite",
+  "nuclyex               · USDC mobile wallet & DeFi earn across 6 African markets",
+  "local-agent-context   · Local MCP persistent memory server for AI agents",
+  "veridaq               · Tech Lead — verifiable credentials & AI features",
+  "simulearn             · Entrepreneurship simulation engine & practicum",
 ];
 
 export function TerminalOverlay() {
   const [open, setOpen] = useState(false);
-  const [history, setHistory] = useState<Line[]>([]);
+  const [history, setHistory] = useState<Line[]>(() => [
+    { kind: "ok", text: `tomiwa@settlement-engine · ${new Date().toISOString().slice(0, 10)}` },
+    { kind: "out", text: `welcome. type 'help' to begin. esc / \`~\` to exit.` },
+  ]);
   const [input, setInput] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -47,16 +64,6 @@ export function TerminalOverlay() {
   const closeAndReset = useCallback(() => {
     setOpen(false);
   }, []);
-
-  // Initial banner
-  useEffect(() => {
-    if (open && history.length === 0) {
-      setHistory([
-        { kind: "ok", text: `tomiwa@settlement-engine · ${new Date().toISOString().slice(0, 10)}` },
-        { kind: "out", text: `welcome. type 'help' to begin. esc / \`~\` to exit.` },
-      ]);
-    }
-  }, [open, history.length]);
 
   // Toggle hotkeys: ~ or ⌘/Ctrl + K
   useEffect(() => {
@@ -113,21 +120,64 @@ export function TerminalOverlay() {
       case "about":
         push({
           kind: "out",
-          text: `${site.fullName} · ${site.role}\nAbuja, NG · 9+ years\nBuilding: Shakes Labs (cto)`,
+          text: `${site.fullName} · ${site.role}\nAbuja, NG · ${getYearsOfExperience()}+ years\nBuilding: Shakes Labs (cto)`,
         });
         break;
       case "work":
         push({ kind: "out", text: WORK.join("\n") });
-        push({ kind: "out", text: `→ open <slug> to dive in` });
+        push({ kind: "out", text: `→ open <slug> to dive in, or 'catalogue' for all 38+ projects` });
+        break;
+      case "catalogue":
+      case "archive":
+        push({ kind: "ok", text: "→ /work" });
+        closeAndReset();
+        router.push("/work");
+        break;
+      case "ai":
+        push({ kind: "ok", text: "→ /ai" });
+        closeAndReset();
+        router.push("/ai");
+        break;
+      case "writing":
+      case "blog":
+      case "poetry":
+      case "fiction":
+        push({ kind: "ok", text: "→ /writing" });
+        closeAndReset();
+        router.push("/writing");
+        break;
+      case "gallery":
+      case "speaking":
+      case "photos":
+        push({ kind: "ok", text: "→ /gallery" });
+        closeAndReset();
+        router.push("/gallery");
         break;
       case "open": {
-        const valid = ["shakes-labs", "vouchify", "zet-money", "mileston", "veridaq"];
+        const valid = [
+          "shakes-labs",
+          "vouchify",
+          "counselai",
+          "firedb",
+          "rl-last-mile",
+          "rl-recsys",
+          "bard",
+          "auramax-brain",
+          "veritalent",
+          "nigeria-health-watch",
+          "zet-money",
+          "mileston",
+          "nuclyex",
+          "local-agent-context",
+          "veridaq",
+          "simulearn",
+        ];
         if (!arg) {
-          push({ kind: "err", text: "open needs a slug. try: open shakes-labs" });
+          push({ kind: "err", text: "open needs a slug. try: open firedb" });
           break;
         }
         if (!valid.includes(arg)) {
-          push({ kind: "err", text: `unknown slug '${arg}'. try one of: ${valid.join(", ")}` });
+          push({ kind: "err", text: `unknown slug '${arg}'. type 'work' to see valid slugs.` });
           break;
         }
         push({ kind: "ok", text: `→ /work/${arg}` });
@@ -142,8 +192,10 @@ export function TerminalOverlay() {
         });
         break;
       case "cv":
-        push({ kind: "ok", text: "opening printable resume in new tab…" });
-        window.open("/?print=cv", "_blank", "noopener");
+      case "resume":
+        push({ kind: "ok", text: "→ /resume" });
+        closeAndReset();
+        router.push("/resume");
         break;
       case "sound": {
         if (arg === "on") {
